@@ -143,22 +143,37 @@ function applyFilters(): void {
     );
 }
 
-let searchTimeout: ReturnType<typeof setTimeout> | undefined;
+let syncingFiltersFromProps = false;
 
 watch(search, () => {
-    clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(applyFilters, 300);
+    if (syncingFiltersFromProps) {
+        return;
+    }
+
+    applyFilters();
 });
 
 watch(status, () => {
+    if (syncingFiltersFromProps) {
+        return;
+    }
+
     applyFilters();
 });
 
 watch(
     () => props.filters,
     (value) => {
-        search.value = value.search;
+        syncingFiltersFromProps = true;
+
+        // Avoid clobbering in-progress typing when a debounced visit returns
+        // with a search string that is behind the current input value.
+        if (document.activeElement?.id !== 'subscription-search') {
+            search.value = value.search;
+        }
+
         status.value = value.status;
+        syncingFiltersFromProps = false;
     },
     { deep: true },
 );
