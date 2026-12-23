@@ -726,7 +726,7 @@ class PropertyController extends Controller
             abort(404);
         }
 
-        $property->increment('views', 1);
+        defer(fn () => $property->increment('views'));
         $property->loadMissing(['media']);
 
         $isMapView = $request->query('view') === 'map';

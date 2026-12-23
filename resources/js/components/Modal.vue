@@ -7,6 +7,7 @@
                         ? redirect({
                               preserveState: true,
                               preserveScroll: true,
+                              showProgress: false,
                           })
                         : null
                 "
