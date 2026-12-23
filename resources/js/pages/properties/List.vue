@@ -52,6 +52,10 @@ const props = defineProps({
         type: Array as PropType<Ad[]>,
         default: () => [],
     },
+    ad_offset: {
+        type: Number,
+        default: 0,
+    },
     ad_insert_after: {
         type: Array as PropType<number[]>,
         default: () => [],
@@ -104,7 +108,7 @@ const listItems = computed((): ListItem[] => {
     const insertAfter = new Set(props.ad_insert_after);
     const from = props.properties.from ?? 1;
     const items: ListItem[] = [];
-    let adCursor = Math.floor((from - 1) / 5);
+    let adCursor = props.ad_offset;
 
     properties.forEach((property, index) => {
         items.push({ type: 'property', property });

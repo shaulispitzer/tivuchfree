@@ -242,7 +242,7 @@ export default {
             editAd: 'Edit ad',
             noAdsYet: 'No ads have been added yet.',
             adsAdminDescription:
-                'Upload up to {max} ads. Active ads appear after every 5 properties, or after the last result when fewer than 5 match. No ads are shown when there are no results.',
+                'Upload up to {max} ads. Active ads appear after the first property, then after every 5 more. No ads are shown when there are no results.',
             adImage: 'Ad image',
             replaceAdImage: 'Replace image (optional)',
             currentImage: 'Current image',
@@ -637,7 +637,7 @@ export default {
             editAd: 'עריכת מודעה',
             noAdsYet: 'עדיין לא נוספו מודעות.',
             adsAdminDescription:
-                'העלה עד {max} מודעות. מודעות פעילות מופיעות אחרי כל 5 נכסים, או אחרי התוצאה האחרונה כשיש פחות מ־5. בלי תוצאות — בלי מודעות.',
+                'העלה עד {max} מודעות. מודעות פעילות מופיעות אחרי הנכס הראשון, ולאחר מכן אחרי כל 5 נכסים נוספים. בלי תוצאות — בלי מודעות.',
             adImage: 'תמונת מודעה',
             replaceAdImage: 'החלף תמונה (אופציונלי)',
             currentImage: 'תמונה נוכחית',

@@ -180,6 +180,7 @@ class PropertyController extends Controller
         return Inertia::render('properties/List', [
             'properties' => $properties,
             'ads' => Advertisement::activeForList(),
+            'ad_offset' => PropertyListAds::countBefore($properties->firstItem() ?? 1),
             'ad_insert_after' => PropertyListAds::insertAfterIndexes(
                 $properties->count(),
                 $properties->firstItem() ?? 1,

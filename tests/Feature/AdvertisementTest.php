@@ -178,7 +178,7 @@ test('property list sends no ad insert indexes when there are no properties', fu
         );
 });
 
-test('property list inserts an ad after the last property when fewer than five match', function () {
+test('property list inserts an ad after the first property', function () {
     Advertisement::factory()->position(1)->active()->create();
     Property::factory()->count(3)->create();
 
@@ -187,6 +187,7 @@ test('property list inserts an ad after the last property when fewer than five m
         ->assertInertia(fn (Assert $page) => $page
             ->component('properties/List')
             ->has('properties.data', 3)
-            ->where('ad_insert_after', [2])
+            ->where('ad_insert_after', [0])
+            ->where('ad_offset', 0)
         );
 });
